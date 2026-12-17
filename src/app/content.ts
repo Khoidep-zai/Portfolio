@@ -1,0 +1,238 @@
+export const translations = {
+  en: {
+    nav: {
+      about: 'about',
+      skills: 'skills',
+      projects: 'projects',
+      contact: 'contact',
+    },
+    hero: {
+      location: 'Go Vap District, Ho Chi Minh City',
+      ctaContact: 'Contact me',
+      ctaProjects: 'View projects',
+      status: 'Open to internships',
+    },
+    about: {
+      title: 'About Me',
+      eduSchool: 'Van Lang University',
+      eduMajor: 'Software Engineering · 2023 – 2027',
+      eduCertLabel: 'Certificates:',
+
+      languageLevel: 'English: B1',
+      goalNow:
+        'I am looking for a backend internship where I can build and maintain APIs with an engineering team.',
+      goalLong: 'My long-term goal is to become a',
+      goalLongRole: 'Solution Architect',
+      bio: 'I study software engineering at Van Lang University. Python is my main language. I have led teams building a pill classifier, a task manager and a chess game with an AI opponent.',
+    },
+    skills: {
+      title: 'Skills',
+      frontend: 'Frontend / Web',
+      backend: 'Backend / Core',
+      ai: 'AI / Machine Learning',
+      tools: 'Tools & Environment',
+      frontendItems: [
+        'HTML, CSS, JavaScript',
+        'React.js',
+        'Flask API',
+        'Winform (.NET)',
+        'Figma',
+        'Responsive UI',
+      ],
+      backendItems: [
+        'Python (Expert)',
+        '.NET Framework',
+        'MongoDB, PostgreSQL, SQL',
+        'Express, Mongoose',
+        'RESTful API, JWT Auth',
+      ],
+      aiItems: [
+        'PyTorch, TorchVision',
+        'Deep Learning (CNN)',
+        'Machine Learning',
+        'NumPy, Pandas, Matplotlib',
+        'scikit-learn, Transformers',
+      ],
+      toolItems: [
+        'Git/GitHub, Docker',
+        'VMware, Nginx',
+        'VS/VSC, Cursor, PyCharm, IntelliJ',
+        'Windows, Linux (Ubuntu, Kali)',
+        'GPT Codex, Claude, Gemini, Grok',
+      ],
+    },
+    projects: {
+      title: 'Featured Projects',
+      leader: 'Team Leader',
+      team: 'Team',
+      github: 'View on GitHub',
+      items: [
+        {
+          period: '12/2025 – 4/2026',
+          name: 'Pill Classification with CNN',
+          team: '1 DA, 1 FE, 1 BE, 1 Tester',
+          desc: 'We cleaned and explored pill data in Jupyter, trained a CNN to classify pills and displayed the results in a web interface with automated reports.',
+          tags: ['Python', 'PyTorch', 'Jupyter', 'Flask', 'NumPy', 'Pandas'],
+          link: 'https://github.com/Khoidep-zai/BigData_Vaipe',
+        },
+        {
+          period: '12/2025 – 4/2026',
+          name: 'Personal Task Management Web App',
+          team: '1 FE, 1 BE, 1 Tester',
+          desc: 'Fullstack task management web app for individuals and teams. Create, track, edit tasks with user-friendly interface. Features JWT authentication, MongoDB integration, and Docker deployment.',
+          tags: ['React', 'Express', 'MongoDB', 'JWT', 'Docker', 'Nginx'],
+          link: 'https://github.com/Khoidep-zai/Web_QuanlyCongviec',
+        },
+        {
+          period: '6/2025 – 9/2025',
+          name: 'Chess Game with AI',
+          team: '2 FE, 2 BE, 1 Tester',
+          desc: 'AI-powered chess game using Minimax and Alpha-Beta pruning algorithms. Features 3 difficulty levels (easy, medium, hard) to challenge players. Built with pygame and tkinter interfaces.',
+          tags: ['Python', 'PyGame', 'Tkinter', 'PyTorch', 'Minimax'],
+          link: 'https://github.com/Khoidep-zai/Chess_AI',
+        },
+      ],
+    },
+    certificates: {
+      title: 'Certificates',
+      viewLink: 'View certificate on Coursera',
+      items: [
+        {
+          title: 'Advanced Chatbots with Deep Learning and Python',
+          year: '3-2025',
+          url: 'https://www.coursera.org/account/accomplishments/verify/6M4POO3J60I3',
+        },
+        {
+          title: 'AI Workflow: Machine Learning, Visual Recognition and NLP',
+          year: '3-2025',
+          url: 'https://www.coursera.org/account/accomplishments/verify/MNOCTRA21OXG',
+        },
+      ],
+    },
+    contact: {
+      title: 'Contact',
+      desc: "I'm always open to connecting and discussing internship opportunities, project collaborations, or just talking about tech!",
+    },
+    footer: {
+      rights: 'All rights reserved.',
+    },
+  },
+  vi: {
+    nav: {
+      about: 'Giới thiệu',
+      skills: 'Kỹ năng',
+      projects: 'Dự án',
+      contact: 'Liên hệ',
+    },
+    hero: {
+      location: 'Quận Gò Vấp, TP. HCM',
+      ctaContact: 'Liên hệ ngay',
+      ctaProjects: 'Xem dự án',
+      status: 'Sẵn sàng thực tập',
+    },
+    about: {
+      title: 'Giới thiệu',
+      eduSchool: 'Đại học Văn Lang',
+      eduMajor: 'Công Nghệ Phần mềm · 2023 – 2027',
+      eduCertLabel: 'Chứng chỉ:',
+
+      languageLevel: 'Tiếng Anh: B1',
+      goalNow:
+        'Mình đang tìm cơ hội thực tập backend để cùng đội ngũ kỹ sư xây dựng và vận hành API.',
+      goalLong: 'Về lâu dài, mình muốn trở thành',
+      goalLongRole: 'Solution Architect',
+      bio: 'Mình học Công nghệ phần mềm tại Đại học Văn Lang. Python là ngôn ngữ mình dùng nhiều nhất. Mình từng dẫn dắt nhóm xây dựng hệ thống phân loại thuốc, ứng dụng quản lý công việc và trò chơi cờ vua với AI.',
+    },
+    skills: {
+      title: 'Kỹ năng',
+      frontend: 'Frontend / Web',
+      backend: 'Backend / Core',
+      ai: 'AI / Machine Learning',
+      tools: 'Công cụ & Môi trường',
+      frontendItems: [
+        'HTML, CSS, JavaScript',
+        'React.js',
+        'Flask API',
+        'Winform (.NET)',
+        'Figma',
+        'Responsive UI',
+      ],
+      backendItems: [
+        'Python (Chuyên sâu)',
+        '.NET Framework',
+        'MongoDB, PostgreSQL, SQL',
+        'Express, Mongoose',
+        'RESTful API, JWT Auth',
+      ],
+      aiItems: [
+        'PyTorch, TorchVision',
+        'Deep Learning (CNN)',
+        'Machine Learning',
+        'NumPy, Pandas, Matplotlib',
+        'scikit-learn, Transformers',
+      ],
+      toolItems: [
+        'Git/GitHub, Docker',
+        'VMware, Nginx',
+        'VS/VSC, Cursor, PyCharm, IntelliJ',
+        'Windows, Linux (Ubuntu, Kali)',
+        'GPT Codex, Claude, Gemini, Grok',
+      ],
+    },
+    projects: {
+      title: 'Dự án nổi bật',
+      leader: 'Trưởng nhóm',
+      team: 'Nhóm',
+      github: 'Xem trên GitHub',
+      items: [
+        {
+          period: '12/2025 – 4/2026',
+          name: 'Phân loại viên thuốc bằng CNN',
+          team: '1 DA, 1 FE, 1 BE, 1 Tester',
+          desc: 'Nhóm làm sạch và phân tích dữ liệu bằng Jupyter, dùng CNN để phân loại viên thuốc và hiển thị kết quả trên web kèm báo cáo tự động.',
+          tags: ['Python', 'PyTorch', 'Jupyter', 'Flask', 'NumPy', 'Pandas'],
+          link: 'https://github.com/Khoidep-zai/BigData_Vaipe',
+        },
+        {
+          period: '12/2025 – 4/2026',
+          name: 'Web Quản lý Công việc Cá nhân',
+          team: '1 FE, 1 BE, 1 Tester',
+          desc: 'Ứng dụng web Fullstack quản lý công việc cá nhân/nhóm. Tạo, theo dõi, chỉnh sửa công việc với giao diện thân thiện. Tích hợp JWT authentication, MongoDB và triển khai Docker.',
+          tags: ['React', 'Express', 'MongoDB', 'JWT', 'Docker', 'Nginx'],
+          link: 'https://github.com/Khoidep-zai/Web_QuanlyCongviec',
+        },
+        {
+          period: '6/2025 – 9/2025',
+          name: 'Trò chơi Cờ vua với AI',
+          team: '2 FE, 2 BE, 1 Tester',
+          desc: 'Game cờ vua AI sử dụng thuật toán Minimax và Alpha-Beta pruning. Có 3 cấp độ khó (dễ, trung bình, khó) để thử thách người chơi. Xây dựng với giao diện pygame và tkinter.',
+          tags: ['Python', 'PyGame', 'Tkinter', 'PyTorch', 'Minimax'],
+          link: 'https://github.com/Khoidep-zai/Chess_AI',
+        },
+      ],
+    },
+    certificates: {
+      title: 'Chứng chỉ',
+      viewLink: 'Xem chứng chỉ trên Coursera',
+      items: [
+        {
+          title: 'Advanced Chatbots with Deep Learning and Python',
+          year: '3-2025',
+          url: 'https://www.coursera.org/account/accomplishments/verify/6M4POO3J60I3',
+        },
+        {
+          title: 'AI Workflow: Machine Learning, Visual Recognition and NLP',
+          year: '3-2025',
+          url: 'https://www.coursera.org/account/accomplishments/verify/MNOCTRA21OXG',
+        },
+      ],
+    },
+    contact: {
+      title: 'Liên hệ',
+      desc: 'Tôi luôn sẵn sàng kết nối và trao đổi về cơ hội thực tập, hợp tác dự án, hoặc chỉ đơn giản là nói chuyện về công nghệ!',
+    },
+    footer: {
+      rights: 'All rights reserved.',
+    },
+  },
+};
