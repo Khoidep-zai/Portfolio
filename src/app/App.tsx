@@ -5,12 +5,22 @@ import {
   Plus,
   Github,
   Linkedin,
-  Orbit,
+  Sun,
+  Download,
+  Cloud,
+  Database,
+  Layers,
+  Zap,
+  Coffee,
+  Crown,
+  Pill,
+  ListChecks,
 } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { translations } from './content';
-import { Knot } from './Knot';
+import { Rooster } from './Rooster';
+import cv from '../../CV_Software engineer_Nguyễn Bá Anh Khôi.pdf';
 import avatar from '../pic/anh khôi.jpg';
 
 gsap.registerPlugin(useGSAP);
@@ -101,13 +111,22 @@ function ContactForm({ vi }: { vi: boolean }) {
 
 export default function App() {
   const [lang, setLang] = useState<'en' | 'vi'>(() =>
-    localStorage.getItem('lang') === 'vi' ? 'vi' : 'en',
+    localStorage.getItem('lang') === 'en' ? 'en' : 'vi',
   );
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   const vi = lang === 'vi';
-  const { nav, hero, about, projects, skills, certificates, contact, footer } =
-    translations[lang];
+  const {
+    nav,
+    hero,
+    experience,
+    about,
+    projects,
+    skills,
+    certificates,
+    contact,
+    footer,
+  } = translations[lang];
   useEffect(() => {
     document.documentElement.lang = lang;
     localStorage.setItem('lang', lang);
@@ -138,14 +157,16 @@ export default function App() {
     <div ref={root} id="top">
       <header>
         <a className="logo" href="#top">
-          <Orbit /> Khoi<span>.</span>
+          <Sun /> Khôi.dev
         </a>
         <nav>
-          {['projects', 'about', 'skills', 'contact'].map((key) => (
-            <a key={key} href={'#' + key}>
-              {nav[key]}
-            </a>
-          ))}
+          {['experience', 'projects', 'about', 'skills', 'contact'].map(
+            (key) => (
+              <a key={key} href={'#' + key}>
+                {nav[key]}
+              </a>
+            ),
+          )}
         </nav>
         <button
           className="lang"
@@ -165,24 +186,27 @@ export default function App() {
             <h1>
               Nguyễn Bá
               <br />
-              Anh Khôi<span>.</span>
+              <span>Anh Khôi.</span>
             </h1>
             <p>
               {vi ? 'Kỹ sư phần mềm' : 'Software Engineer'} <span>/</span>{' '}
-              Backend & AI
+              Backend & Cloud
             </p>
             <div className="actions">
               <a className="primary" href="#projects">
                 {hero.ctaProjects}
                 <ArrowDown />
               </a>
-              <a href="#contact">
-                {hero.ctaContact}
-                <ArrowUpRight />
+              <a
+                href={cv}
+                download="CV_Software engineer_Nguyễn Bá Anh Khôi.pdf"
+              >
+                {vi ? 'Tải CV' : 'Get CV'}
+                <Download />
               </a>
             </div>
           </div>
-          <Knot vi={vi} />
+          <Rooster vi={vi} />
         </div>
         <div className="strip">
           <small>{hero.location} &nbsp; · &nbsp; UTC+7</small>
@@ -193,9 +217,44 @@ export default function App() {
             <Linkedin />
           </a>
         </div>
-        <section id="projects">
+
+        <section id="experience">
           <h2>
             <em>01</em>
+            {nav.experience}
+          </h2>
+          <div className="aws">
+            <div>
+              <small>03.05 – 31.07.2026</small>
+              <h3>Amazon Web Services {vi ? 'Việt Nam' : 'Vietnam'}</h3>
+              <b>{experience.role}</b>
+              <p>{experience.desc}</p>
+              <a href="https://khoidep-zai.github.io/fcj-workshop-template-NBAK/en/">
+                First Cloud AI Journey <ArrowUpRight />
+              </a>
+            </div>
+            <div className="flow">
+              <Cloud size={74} />
+              <div>
+                <b>
+                  <Database /> S3
+                </b>{' '}
+                →{' '}
+                <b>
+                  <Layers /> SQS
+                </b>{' '}
+                →{' '}
+                <b>
+                  <Zap /> Lambda
+                </b>
+              </div>
+              <small>Rekognition + Textract</small>
+            </div>
+          </div>
+        </section>
+        <section id="projects">
+          <h2>
+            <em>02</em>
             {projects.title}
           </h2>
           {projects.items.map((p, i) => (
@@ -206,6 +265,7 @@ export default function App() {
                 onClick={() => setActive(i === active ? -1 : i)}
               >
                 <small>{p.period}</small>
+                {[<Coffee />, <Crown />, <Pill />, <ListChecks />][i]}
                 {p.name}
                 <Plus />
               </button>
@@ -219,6 +279,11 @@ export default function App() {
                   {projects.github}
                   <ArrowUpRight />
                 </a>
+                {i === 0 && (
+                  <a href="https://takeshop.netlify.app">
+                    {vi ? 'Xem trang web' : 'Live website'} <ArrowUpRight />
+                  </a>
+                )}
               </div>
             </article>
           ))}
@@ -227,7 +292,7 @@ export default function App() {
           <img loading="lazy" src={avatar} alt="Nguyễn Bá Anh Khôi" />
           <div>
             <h2>
-              <em>02</em>
+              <em>03</em>
               {about.title}
             </h2>
             <p>{about.bio}</p>
@@ -240,7 +305,7 @@ export default function App() {
         </section>
         <section id="skills">
           <h2>
-            <em>03</em>
+            <em>04</em>
             {skills.title}
           </h2>
           {(['backend', 'ai', 'frontend', 'tools'] as const).map((k, i) => (
@@ -266,7 +331,7 @@ export default function App() {
         <section id="contact" className="split">
           <div>
             <h2>
-              <em>04</em>
+              <em>05</em>
               {contact.title}
             </h2>
             <p>{contact.desc}</p>
