@@ -37,7 +37,7 @@ export function Rooster({ vi }: { vi: boolean }) {
       <button
         type="button"
         className="scene"
-        aria-label={vi ? 'Chào gà Ất Dậu' : 'Say hi to Rooster'}
+        aria-label={vi ? 'Chào linh vật gà Ất Dậu đeo tai nghe bên laptop' : 'Greet the rooster mascot wearing headphones at a laptop'}
         aria-pressed={hello}
         onClick={() => setHello((v) => !v)}
       >

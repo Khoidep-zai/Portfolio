@@ -2,7 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import {
   ArrowUpRight,
   ArrowDown,
-  Plus,
+  Menu,
+  X,
   Github,
   Linkedin,
   Sun,
@@ -32,13 +33,33 @@ function ContactForm({ vi }: { vi: boolean }) {
   const [status, setStatus] = useState<'idle' | 'pending' | 'error' | 'done'>(
     'idle',
   );
+  const [invalid, setInvalid] = useState<string[]>([]);
+  const errors = {
+    name: vi ? 'Nhập họ tên của bạn.' : 'Enter your name.',
+    email: vi ? 'Nhập email hợp lệ, ví dụ ban@example.com.' : 'Enter a valid email, e.g. you@example.com.',
+    message: vi ? 'Nhập nội dung lời nhắn.' : 'Write a message.',
+  };
   return (
     <form
+      noValidate
+      onInput={(event) => {
+        const field = event.target as HTMLInputElement;
+        if (status !== 'pending') setStatus('idle');
+        if (field.validity.valid && field.value.trim())
+          setInvalid((fields) => fields.filter((key) => key !== field.name));
+      }}
       name="contact"
       method="post"
       onSubmit={async (event) => {
         event.preventDefault();
         const form = event.currentTarget;
+        const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]'));
+        const missing = fields.filter(field => !field.validity.valid || !field.value.trim());
+        setInvalid(missing.map(field => field.name));
+        if (missing.length) {
+          missing[0].focus();
+          return;
+        }
         const body = new URLSearchParams();
         new FormData(form).forEach((value, key) =>
           body.set(key, String(value)),
@@ -66,35 +87,26 @@ function ContactForm({ vi }: { vi: boolean }) {
     >
       <input type="hidden" name="form-name" value="contact" />
       <input hidden name="bot-field" tabIndex={-1} autoComplete="off" />
-      <label>
-        {vi ? 'Họ tên' : 'Name'}
-        <input
-          name="name"
-          required
-          autoComplete="name"
-          pattern=".*\S.*"
-          maxLength={100}
-        />
-      </label>
-      <label>
-        Email
-        <input
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          maxLength={254}
-        />
-      </label>
-      <label>
-        {vi ? 'Lời nhắn' : 'Message'}
-        <textarea name="message" required maxLength={3000} rows={4} />
-      </label>
+      {(['name', 'email', 'message'] as const).map(key => {
+        const error = invalid.includes(key);
+        const props = {
+          name: key, required: true, readOnly: status === 'pending',
+          'aria-invalid': error, 'aria-describedby': error ? key + '-error' : undefined,
+        };
+        return (
+          <label key={key}>
+            {key === 'name' ? (vi ? 'Họ tên' : 'Name') : key === 'email' ? 'Email' : (vi ? 'Lời nhắn' : 'Message')}
+            {key === 'message' ? <textarea {...props} maxLength={3000} rows={4} /> :
+              <input {...props} type={key === 'email' ? 'email' : 'text'} autoComplete={key} maxLength={key === 'email' ? 254 : 100} />}
+            {error && <span className="error" id={key + '-error'}>{errors[key]}</span>}
+          </label>
+        );
+      })}
       <button className="primary" disabled={status === 'pending'}>
-        {status === 'pending' ? '…' : vi ? 'Gửi lời nhắn' : 'Send message'}{' '}
+        {status === 'pending' ? (vi ? 'Đang gửi…' : 'Sending…') : vi ? 'Gửi lời nhắn' : 'Send message'}{' '}
         <ArrowUpRight />
       </button>
-      <p role="status">
+      <p role="status" className={status}>
         {status === 'done'
           ? vi
             ? 'Đã gửi. Cảm ơn bạn!'
@@ -113,7 +125,7 @@ export default function App() {
   const [lang, setLang] = useState<'en' | 'vi'>(() =>
     localStorage.getItem('lang') === 'en' ? 'en' : 'vi',
   );
-  const [active, setActive] = useState(0);
+  const [menu, setMenu] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const vi = lang === 'vi';
   const {
@@ -123,6 +135,7 @@ export default function App() {
     about,
     projects,
     skills,
+    notes,
     certificates,
     contact,
     footer,
@@ -155,11 +168,20 @@ export default function App() {
   );
   return (
     <div ref={root} id="top">
-      <header>
+      <header onKeyDown={event => {
+        if (menu && event.key === 'Escape') {
+          setMenu(false);
+          root.current?.querySelector<HTMLButtonElement>('.menu')?.focus();
+        }
+      }}>
         <a className="logo" href="#top">
           <Sun /> Khôi.dev
         </a>
-        <nav>
+        <button className="menu" aria-controls="navigation" aria-expanded={menu}
+          aria-label={vi ? 'Điều hướng' : 'Navigation'} onClick={() => setMenu(!menu)}>
+          {menu ? <X /> : <Menu />}
+        </button>
+        <nav id="navigation" className={menu ? 'open' : ''} onClick={() => setMenu(false)}>
           {['experience', 'projects', 'about', 'skills', 'contact'].map(
             (key) => (
               <a key={key} href={'#' + key}>
@@ -225,12 +247,12 @@ export default function App() {
           </h2>
           <div className="aws">
             <div>
-              <small>03.05 – 31.07.2026</small>
+              <small>{experience.period}</small>
               <h3>Amazon Web Services {vi ? 'Việt Nam' : 'Vietnam'}</h3>
               <b>{experience.role}</b>
-              <p>{experience.desc}</p>
+              <ul>{experience.steps.map(step => <li key={step}>{step}</li>)}</ul>
               <a href="https://khoidep-zai.github.io/fcj-workshop-template-NBAK/en/">
-                First Cloud AI Journey <ArrowUpRight />
+                First Cloud AI Journey · Workforce Bootcamp <ArrowUpRight />
               </a>
             </div>
             <div className="flow">
@@ -259,22 +281,15 @@ export default function App() {
           </h2>
           {projects.items.map((p, i) => (
             <article key={p.link}>
-              <button
-                aria-expanded={i === active}
-                aria-controls={'project' + i}
-                onClick={() => setActive(i === active ? -1 : i)}
-              >
+              <aside>
                 <small>{p.period}</small>
-                {[<Coffee />, <Crown />, <Pill />, <ListChecks />][i]}
-                {p.name}
-                <Plus />
-              </button>
-              <div id={'project' + i} hidden={i !== active}>
+                <b>{projects.leader}</b>
+                <span>{p.team}</span>
+              </aside>
+              <div>
+                <h3>{[<Coffee />, <Crown />, <Pill />, <ListChecks />][i]}{p.name}</h3>
+                <strong>{p.tags.join(' · ')}</strong>
                 <p>{p.desc}</p>
-                <p>
-                  {projects.leader} · {p.team}
-                </p>
-                <small>{p.tags.join('  /  ')}</small>
                 <a href={p.link}>
                   {projects.github}
                   <ArrowUpRight />
@@ -289,7 +304,7 @@ export default function App() {
           ))}
         </section>
         <section id="about" className="split">
-          <img loading="lazy" src={avatar} alt="Nguyễn Bá Anh Khôi" />
+          <img loading="lazy" src={avatar} alt={vi ? "Chân dung Nguyễn Bá Anh Khôi" : "Portrait of Nguyễn Bá Anh Khôi"} />
           <div>
             <h2>
               <em>03</em>
@@ -308,6 +323,10 @@ export default function App() {
             <em>04</em>
             {skills.title}
           </h2>
+          <div className="row focus">
+            <h3>{skills.focus}</h3>
+            <p>Python · Java · Spring Boot · AWS Lambda · SQS · PostgreSQL · Docker</p>
+          </div>
           {(['backend', 'ai', 'frontend', 'tools'] as const).map((k, i) => (
             <div className="row" key={k}>
               <h3>{skills[k]}</h3>
@@ -321,6 +340,10 @@ export default function App() {
               </p>
             </div>
           ))}
+          <div className="row">
+            <h3>{skills.learning}</h3>
+            <p>{skills.topic}</p>
+          </div>
           <h3>{certificates.title}</h3>
           {certificates.items.map((c) => (
             <a className="cert" key={c.url} href={c.url}>
@@ -328,10 +351,19 @@ export default function App() {
             </a>
           ))}
         </section>
+        <section id="notes">
+          <h2><em>05</em>{notes.title}</h2>
+          {notes.items.map(([title, body]) => (
+            <details key={title}>
+              <summary>{title}</summary>
+              <p>{body}</p>
+            </details>
+          ))}
+        </section>
         <section id="contact" className="split">
           <div>
             <h2>
-              <em>05</em>
+              <em>06</em>
               {contact.title}
             </h2>
             <p>{contact.desc}</p>
